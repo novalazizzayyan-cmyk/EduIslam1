@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Haji & Umroh – EduIslam</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Reset body untuk LMS */
+    body { overflow: hidden; }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .lms-content { overflow: visible; }
+    }
+
+    .lms-content {
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    /* Teks Arab / doa */
+    .arabic-text {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      text-align: right;
+      direction: rtl;
+      color: var(--primary);
+      line-height: 2.2;
+      margin: 12px 0;
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      border-right: 4px solid var(--primary);
+    }
+
+    /* Transliterasi doa */
+    .transliteration {
+      font-style: italic;
+      color: var(--text-secondary);
+      margin: 4px 0 8px;
+      font-size: 0.95rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Kotak highlight penting */
+    .highlight-box {
+      background: linear-gradient(135deg, var(--secondary-light), #fffdf0);
+      border: 1px solid rgba(200,168,75,0.3);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .highlight-box strong {
+      color: var(--primary);
+    }
+
+    /* Daftar bernomor bergaya */
+    .step-list { counter-reset: step-counter; padding-left: 0; }
+    .step-list li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+      list-style: none;
+    }
+    .step-list li::before {
+      content: counter(step-counter);
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 50%;
+      min-width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .step-list li span {
+      color: var(--text-main);
+      font-size: 0.97rem;
+      line-height: 1.75;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Badge subbab */
+    .subbab-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: 'Segoe UI', sans-serif;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tabel perbandingan */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+    }
+    .compare-table th {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    .compare-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .compare-table tr:nth-child(even) td {
+      background: var(--bg-section);
+    }
+    .compare-table tr:hover td {
+      background: var(--primary-light);
+    }
+
+    /* Video embed youtube */
+    .video-embed {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: var(--shadow-hover);
+      background: #000;
+      aspect-ratio: 16/9;
+    }
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+    }
+
+    /* Foto doa */
+    .doa-image {
+      max-width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="lms-layout">
+
+  <!-- ==========================================
+       SIDEBAR KIRI
+       ========================================== -->
+  <aside class="lms-sidebar">
+
+    <!-- Header sidebar -->
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">🕌</div>
+        EduIslam
+      </div>
+      <p>Modul Haji & Umroh</p>
+    </div>
+
+    <!-- Tombol toggle di mobile -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" style="margin:12px 20px; display:none;">
+      ☰ Daftar Materi
+    </button>
+
+    <!-- Navigasi bab -->
+    <nav class="sidebar-nav" id="sidebarNav">
+
+      <!-- BAB 1 -->
+      <button class="sidebar-chapter-btn" id="btn-bab1" onclick="toggleChapter('bab1')">
+        <span class="chapter-label">📖 Bab 1: Konsep Dasar</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="sidebar-subitems" id="sub-bab1">
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-1', this)">
+          <span>1.1</span>
+          <span class="subbab-label">Pengertian Haji & Umroh</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-2', this)">
+          <span>1.2</span>
+          <span class="subbab-label">Hukum Haji & Umroh</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-3', this)">
+          <span>1.3</span>
+          <span class="subbab-label">Perbedaan Haji & Umroh</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-4', this)">
+          <span>1.4</span>
+          <span class="subbab-label">Syarat Wajib</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-5', this)">
+          <span>1.5</span>
+          <span class="subbab-label">Dalil & Niat</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-6', this)">
+          <span>1.6</span>
+          <span class="subbab-label">Hal yang Membatalkan</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-7', this)">
+          <span>1.7</span>
+          <span class="subbab-label">🧩 Quiz Bab 1</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-1-8', this)">
+          <span>1.8</span>
+          <span class="subbab-label">🎮 Game: Haji Ninja</span>
+        </button>
+      </div>
+
+      <!-- BAB 2 -->
+      <button class="sidebar-chapter-btn" id="btn-bab2" onclick="toggleChapter('bab2')">
+        <span class="chapter-label">🗺️ Bab 2: Alur Ibadah</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="sidebar-subitems" id="sub-bab2">
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-2-1', this)">
+          <span>2.1</span>
+          <span class="subbab-label">Alur Ibadah Haji</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-2-2', this)">
+          <span>2.2</span>
+          <span class="subbab-label">Alur Ibadah Umroh</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-2-3', this)">
+          <span>2.3</span>
+          <span class="subbab-label">🧩 Quiz Bab 2</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-2-4', this)">
+          <span>2.4</span>
+          <span class="subbab-label">🎮 Game: Haji Flow</span>
+        </button>
+      </div>
+
+      <!-- BAB 3 -->
+      <button class="sidebar-chapter-btn" id="btn-bab3" onclick="toggleChapter('bab3')">
+        <span class="chapter-label">🕌 Bab 3: Ziarah & Kota Suci</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="sidebar-subitems" id="sub-bab3">
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-1', this)">
+          <span>3.1</span>
+          <span class="subbab-label">Keutamaan Makkah & Madinah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-2', this)">
+          <span>3.2</span>
+          <span class="subbab-label">Adab di Masjid Nabawi</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-3', this)">
+          <span>3.3</span>
+          <span class="subbab-label">Adab di Masjidil Haram</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-4', this)">
+          <span>3.4</span>
+          <span class="subbab-label">🎥 Situs Sejarah (Video)</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-5', this)">
+          <span>3.5</span>
+          <span class="subbab-label">🧩 Quiz Bab 3</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-3-6', this)">
+          <span>3.6</span>
+          <span class="subbab-label">🎮 Game: Tur Bus Haji</span>
+        </button>
+      </div>
+
+      <!-- BAB 4 -->
+      <button class="sidebar-chapter-btn" id="btn-bab4" onclick="toggleChapter('bab4')">
+        <span class="chapter-label">🤲 Bab 4: Kumpulan Doa</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="sidebar-subitems" id="sub-bab4">
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-1', this)">
+          <span>4.1</span><span class="subbab-label">Doa Niat Ihram</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-2', this)">
+          <span>4.2</span><span class="subbab-label">Doa Talbiyah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-3', this)">
+          <span>4.3</span><span class="subbab-label">Doa Masuk Masjid</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-4', this)">
+          <span>4.4</span><span class="subbab-label">Doa Melihat Ka'bah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-5', this)">
+          <span>4.5</span><span class="subbab-label">Doa Tawaf</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-6', this)">
+          <span>4.6</span><span class="subbab-label">Doa Sa'i</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-7', this)">
+          <span>4.7</span><span class="subbab-label">Doa Wukuf di Arafah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-8', this)">
+          <span>4.8</span><span class="subbab-label">Doa di Muzdalifah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-9', this)">
+          <span>4.9</span><span class="subbab-label">Doa Lempar Jumrah</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-10', this)">
+          <span>4.10</span><span class="subbab-label">Doa Tahallul</span>
+        </button>
+        <button class="sidebar-subitem-btn" onclick="showSubbab('sub-4-11', this)">
+          <span>4.11</span><span class="subbab-label">🧩 Kuis Doa Manasik</span>
+        </button>
+      </div>
+
+    </nav><!-- akhir sidebar-nav -->
+
+    <!-- Tombol kembali ke landing page -->
+    <div class="sidebar-back">
+      <a href="index.html">← Kembali ke Beranda</a>
+    </div>
+
+  </aside><!-- akhir lms-sidebar -->
+
+
+  <!-- ==========================================
+       AREA KONTEN UTAMA
+       ========================================== -->
+  <main class="lms-content" id="lmsContent">
+
+    <!-- Header konten (sticky) -->
+    <div class="content-header">
+      <div class="content-breadcrumb" id="contentBreadcrumb">
+        EduIslam › <span>Pilih materi dari daftar</span>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Materi</button>
+    </div>
+
+    <!-- Layar selamat datang (tampil default) -->
+    <div id="welcomeScreen" class="content-body">
+      <div class="content-welcome">
+        <div class="welcome-icon">🕌</div>
+        <h2>Selamat Datang di EduIslam</h2>
+        <p>
+          Belajar haji dan umroh kini jadi lebih mudah, seru, dan interaktif!
+          Pilih materi dari daftar bab di sebelah kiri untuk mulai belajar.
+        </p>
+        <br>
+        <p style="font-size:0.9rem;">Target siswa: <strong style="color:var(--primary)">SMP dan SMA/SMK</strong></p>
+        <br>
+        <button onclick="showSubbab('sub-1-1', null); toggleChapter('bab1');" class="btn btn-primary" style="margin-top:16px;">
+          Mulai dari Bab 1 →
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== SEMUA KONTEN SUBBAB =====================
+         Setiap subbab dibungkus dalam div.subbab-content dengan id unik.
+         Secara default semuanya disembunyikan, ditampilkan via JavaScript.
+    ================================================================== -->
+
+    <!-- ===== BAB 1 ===== -->
+
+    <!-- 1.1 Pengertian -->
+    <div class="subbab-content content-body" id="sub-1-1" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.1</span>
+      <h2 class="subbab-title">Pengertian Haji & Umroh</h2>
+      <p class="subbab-meta">📖 Konsep Dasar Haji & Umroh</p>
+
+      <img src="https://i.ibb.co.com/bM8TPNmD/Screenshot-2026-05-18-092104.png"
+           alt="Infografis Pengertian Haji dan Umroh" class="content-image" />
+
+      <p>
+        Secara harfiah, <strong>Haji</strong> dapat diartikan sebagai tujuan, maksud, dan menyengaja—yaitu bermaksud mendatangi tempat yang diagungkan, mendatangi secara fisik dan jiwa ke Baitullah untuk menunaikan amalan-amalan tertentu atau mengunjungi tempat-tempat tertentu pada waktu tertentu.
+      </p>
+
+      <p>
+        Sedangkan <strong>Umrah</strong> secara harfiah berarti ziarah atau berziarah ke tempat yang mulia "Baitullah" untuk melaksanakan amalan-amalan tertentu yang terdiri atas tawaf, sa'i dan bercukur.
+      </p>
+
+      <div class="highlight-box">
+        <p>📌 <strong>Waktu pelaksanaan Haji:</strong> Pada bulan-bulan haji (asyhur al-haj), yaitu Syawal, Dzulkaidah, dan 10 hari pertama Dzulhijjah. <strong>Umroh</strong> dapat dilaksanakan kapan saja sepanjang tahun.</p>
+      </div>
+
+      <div class="content-nav">
+        <span></span>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-2', document.querySelector('[onclick*=sub-1-2]'))">
+          Selanjutnya: Hukum Haji & Umroh →
+        </button>
+      </div>
+    </div>
+
+    <!-- 1.2 Hukum -->
+    <div class="subbab-content content-body" id="sub-1-2" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.2</span>
+      <h2 class="subbab-title">Hukum Haji & Umroh</h2>
+
+      <img src="https://i.ibb.co.com/TBHgt4Fb/Screenshot-2026-05-18-092134.png"
+           alt="Infografis Syarat Wajib Haji & Umroh" class="content-image" />
+
+      <p>
+        Haji merupakan <strong>rukun Islam yang kelima</strong> yang diwajibkan bagi seorang Muslim yang memiliki kemampuan untuk melaksanakannya sekali sepanjang hidupnya.
+      </p>
+
+      <h3>Hikmah Ibadah Haji</h3>
+      <ul class="step-list">
+        <li><span>Memperteguh keimanan dan ketakwaan kepada Allah SWT, karena ibadah haji adalah tindak lanjut pembentukan sikap mental dan akhlak yang mulia.</span></li>
+        <li><span>Memperkuat fisik dan mental—ibadah haji maupun umroh memerlukan persiapan fisik yang kuat, biaya besar, serta kesabaran dan ketabahan.</span></li>
+        <li><span>Menumbuhkan semangat berkorban, baik harta, benda, jiwa besar, tenaga, serta waktu.</span></li>
+        <li><span>Membangun persatuan dan kesatuan umat Islam sedunia—haji merupakan muktamar akbar umat Islam yang pesertanya berdatangan dari seluruh penjuru dunia.</span></li>
+        <li><span>Melambangkan pelepasan diri dari hawa nafsu (melalui simbol pakaian ihram) dan hanya menghadapkan diri kepada Allah Yang Maha Agung.</span></li>
+      </ul>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-1', document.querySelector('[onclick*=sub-1-1]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-3', document.querySelector('[onclick*=sub-1-3]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1.3 Perbedaan -->
+    <div class="subbab-content content-body" id="sub-1-3" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.3</span>
+      <h2 class="subbab-title">Perbedaan Haji dan Umroh</h2>
+
+      <img src="https://i.ibb.co.com/Xf0K8t76/Chat-GPT-Image-May-2-2026-03-10-06-PM.png"
+           alt="Tabel perbedaan Haji dan Umroh" class="content-image" />
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Haji</th>
+            <th>Umroh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hukum</strong></td>
+            <td>Wajib (Rukun Islam ke-5)</td>
+            <td>Wajib / Sunnah (ada perbedaan pendapat ulama)</td>
+          </tr>
+          <tr>
+            <td><strong>Waktu</strong></td>
+            <td>Bulan Dzulhijjah (waktu tertentu)</td>
+            <td>Kapan saja sepanjang tahun</td>
+          </tr>
+          <tr>
+            <td><strong>Wukuf di Arafah</strong></td>
+            <td>Ada (rukun, wajib)</td>
+            <td>Tidak ada</td>
+          </tr>
+          <tr>
+            <td><strong>Rukun</strong></td>
+            <td>Ihram, Wukuf, Tawaf, Sa'i, Tahallul, Tertib</td>
+            <td>Ihram, Tawaf, Sa'i, Tahallul, Tertib</td>
+          </tr>
+          <tr>
+            <td><strong>Durasi</strong></td>
+            <td>Beberapa hari (8–13 Dzulhijjah)</td>
+            <td>Beberapa jam – beberapa hari</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-2', document.querySelector('[onclick*=sub-1-2]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-4', document.querySelector('[onclick*=sub-1-4]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1.4 Syarat Wajib -->
+    <div class="subbab-content content-body" id="sub-1-4" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.4</span>
+      <h2 class="subbab-title">Syarat Wajib Haji</h2>
+      <p>Syarat wajib haji adalah ketentuan yang harus dipenuhi oleh seorang Muslim agar ia terkena kewajiban melaksanakan ibadah haji.</p>
+
+      <ul class="step-list">
+        <li><span><strong>Islam</strong> – Haji merupakan rukun Islam yang hanya diwajibkan kepada orang yang beragama Islam. Orang non-Muslim tidak dibebani kewajiban haji.</span></li>
+        <li><span><strong>Baligh</strong> – Seseorang yang telah mencapai usia dewasa menurut syariat. Anak-anak yang belum baligh tidak diwajibkan haji, namun jika dilaksanakan tetap sah sebagai sunnah.</span></li>
+        <li><span><strong>Berakal (Aqil)</strong> – Memiliki kemampuan berpikir dan memahami. Orang yang mengalami gangguan jiwa tidak dikenai kewajiban haji.</span></li>
+        <li><span><strong>Merdeka</strong> – Secara konsep berarti memiliki kebebasan dan kendali atas dirinya sendiri. Dalam konteks modern, syarat ini sudah tidak lagi menjadi hambatan.</span></li>
+        <li><span><strong>Mampu (Istitha'ah)</strong> – Mencakup kemampuan fisik (sehat dan kuat), kemampuan finansial (biaya transportasi dan akomodasi), keamanan perjalanan, dan bagi perempuan harus didampingi mahram.</span></li>
+      </ul>
+
+      <div class="highlight-box">
+        <p>⚠️ <strong>Penting:</strong> Apabila salah satu syarat ini tidak terpenuhi, maka kewajiban haji belum berlaku atas dirinya.</p>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-3', document.querySelector('[onclick*=sub-1-3]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-5', document.querySelector('[onclick*=sub-1-5]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1.5 Dalil & Niat -->
+    <div class="subbab-content content-body" id="sub-1-5" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.5</span>
+      <h2 class="subbab-title">Dalil dan Niat Haji & Umroh</h2>
+
+      <div class="arabic-text">وَلِلّٰهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ اِلَيْهِ سَبِيْلًا</div>
+      <p class="transliteration">"Wa lillahi 'alan naasi hijjul baiti manistatho'a ilaihi sabiilaa"</p>
+      <p><em>Artinya: "Mengerjakan haji adalah kewajiban manusia terhadap Allah, yaitu (bagi) orang yang sanggup mengadakan perjalanan ke Baitullah." (QS. Ali Imran: 97)</em></p>
+
+      <div class="content-embed">
+        <iframe
+          src="https://www.canva.com/design/DAHJ7nq0UsI/ITFDrtLM-NRv3-eEn2zywQ/watch?embed"
+          allowfullscreen allow="fullscreen"
+          title="Dalil dan Niat Haji Umroh - Canva">
+        </iframe>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-4', document.querySelector('[onclick*=sub-1-4]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-6', document.querySelector('[onclick*=sub-1-6]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1.6 Hal Membatalkan -->
+    <div class="subbab-content content-body" id="sub-1-6" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Subbab 1.6</span>
+      <h2 class="subbab-title">Hal-Hal yang Membatalkan Haji & Umroh</h2>
+
+      <img src="https://i.ibb.co.com/FbGBwfkp/Screenshot-2026-05-18-103447.png"
+           alt="Infografis hal-hal yang membatalkan haji dan umroh" class="content-image" />
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-5', document.querySelector('[onclick*=sub-1-5]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-7', document.querySelector('[onclick*=sub-1-7]'))">Selanjutnya: Quiz →</button>
+      </div>
+    </div>
+
+    <!-- 1.7 Quiz -->
+    <div class="subbab-content content-body" id="sub-1-7" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Quiz</span>
+      <h2 class="subbab-title">🧩 Uji Pemahamanmu – Bab 1</h2>
+
+      <div class="content-quiz-box">
+        <div class="quiz-icon">📝</div>
+        <div>
+          <h4>Quiz Konsep Dasar Haji & Umroh</h4>
+          <p>Kerjakan kuis ini untuk menguji seberapa paham kamu tentang konsep dasar haji dan umroh yang telah dipelajari.</p>
+          <a href="https://forms.gle/5J1dFL5NMf3E3eit6" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+            Mulai Quiz →
+          </a>
+        </div>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-6', document.querySelector('[onclick*=sub-1-6]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-1-8', document.querySelector('[onclick*=sub-1-8]'))">Selanjutnya: Game →</button>
+      </div>
+    </div>
+
+    <!-- 1.8 Game Haji Ninja -->
+    <div class="subbab-content content-body" id="sub-1-8" style="display:none;">
+      <span class="subbab-badge">Bab 1 · Game</span>
+      <h2 class="subbab-title">🎮 Game: Haji Ninja</h2>
+      <p>Iris jawaban yang BENAR sesuai target! Geser layar (swipe) untuk memotong objek. Hindari jawaban yang salah agar tidak kehilangan nyawa.</p>
+
+      <div class="content-game">
+        <iframe
+          src="game-ninja.html"
+          title="Game Haji Ninja"
+          scrolling="no">
+        </iframe>
+      </div>
+
+      <div class="highlight-box">
+        <p>💡 <strong>Petunjuk:</strong> Jika game tidak muat, pastikan file <code>game-ninja.html</code> ada di folder yang sama.</p>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-1-7', document.querySelector('[onclick*=sub-1-7]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-2-1', document.querySelector('[onclick*=sub-2-1]')); toggleChapter('bab2');">Lanjut ke Bab 2 →</button>
+      </div>
+    </div>
+
+
+    <!-- ===== BAB 2 ===== -->
+
+    <!-- 2.1 Alur Haji -->
+    <div class="subbab-content content-body" id="sub-2-1" style="display:none;">
+      <span class="subbab-badge">Bab 2 · Subbab 2.1</span>
+      <h2 class="subbab-title">Alur Rangkaian Ibadah Haji</h2>
+      <p class="subbab-meta">🗺️ 9 Tahapan dari 8 – 13 Dzulhijjah</p>
+
+      <img src="https://i.ibb.co.com/PvfS4JNm/Chat-GPT-Image-2-Mei-2026-14-36-10.png"
+           alt="Bagan Alur Rangkaian Ibadah Haji" class="content-image" />
+
+      <img src="https://i.ibb.co.com/0jbcq9jF/Screenshot-2026-05-18-092153.png"
+           alt="Infografis Alur Ibadah Haji 9 Tahapan" class="content-image" />
+
+      <ul class="step-list">
+        <li><span><strong>Ihram Haji (8 Dzulhijjah)</strong> – Niat ihram, mandi sunnah, memakai pakaian ihram. Larangan ihram mulai berlaku sejak saat ini.</span></li>
+        <li><span><strong>Mabit di Mina – Hari Tarwiyah (8 Dzulhijjah)</strong> – Bermalam di Mina. Melaksanakan shalat 5 waktu secara qashar (tanpa dijam').</span></li>
+        <li><span><strong>Wukuf di Arafah (9 Dzulhijjah)</strong> – PUNCAK ibadah haji. Dilakukan dari Dzuhur hingga terbenamnya matahari. Tanpa wukuf, haji tidak sah.</span></li>
+        <li><span><strong>Mabit di Muzdalifah (Malam 10 Dzulhijjah)</strong> – Bermalam minimal hingga lewat tengah malam. Mengambil 7 batu kerikil untuk jumrah.</span></li>
+        <li><span><strong>Lontar Jumrah Aqabah & Tahallul Awal (10 Dzulhijjah)</strong> – Melempar 7 kerikil ke pilar Aqabah, dilanjut cukur rambut. Larangan ihram dicabut (kecuali jimak).</span></li>
+        <li><span><strong>Penyembelihan Hewan Dam (10–13 Dzulhijjah)</strong> – Bagi Haji Tamattu', wajib menyembelih kambing sebagai hadyu.</span></li>
+        <li><span><strong>Thawaf Ifadhah & Sa'i Haji</strong> – Thawaf 7 putaran dan Sa'i 7 kali di Masjidil Haram. Setelah ini terjadi Tahallul Tsani (semua halal).</span></li>
+        <li><span><strong>Mabit di Mina & Lontar 3 Jumrah (11–13 Dzulhijjah)</strong> – Hari Tasyrik. Melempar jumrah Ula, Wustha, Aqabah setiap hari. Bisa Nafar Awal atau Nafar Tsani.</span></li>
+        <li><span><strong>Thawaf Wada'</strong> – Thawaf perpisahan sebelum meninggalkan Makkah. Tidak disertai sa'i.</span></li>
+      </ul>
+
+      <div class="content-embed">
+        <iframe
+          src="https://www.canva.com/design/DAHJ-Qxs2Go/bBDAzWFlHPs9zzYV1C3BlA/watch?embed"
+          allowfullscreen allow="fullscreen"
+          title="Video Alur Ibadah Haji">
+        </iframe>
+      </div>
+
+      <div class="content-nav">
+        <span></span>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-2-2', document.querySelector('[onclick*=sub-2-2]'))">Selanjutnya: Alur Umroh →</button>
+      </div>
+    </div>
+
+    <!-- 2.2 Alur Umroh -->
+    <div class="subbab-content content-body" id="sub-2-2" style="display:none;">
+      <span class="subbab-badge">Bab 2 · Subbab 2.2</span>
+      <h2 class="subbab-title">Alur Rangkaian Ibadah Umroh</h2>
+
+      <img src="https://i.ibb.co.com/CK9sLwFR/Screenshot-2026-05-18-092222.png"
+           alt="Infografis Alur Ibadah Umroh" class="content-image" />
+
+      <h3>Rukun Umroh (5 Tahapan)</h3>
+      <ul class="step-list">
+        <li><span><strong>Ihram</strong> – Niat dan mengenakan pakaian ihram di Miqat. Untuk pria: dua helai kain putih. Untuk wanita: pakaian syar'i. Rasulullah SAW bersabda: <em>"Sesungguhnya setiap amal tergantung pada niatnya."</em></span></li>
+        <li><span><strong>Tawaf</strong> – Mengelilingi Ka'bah sebanyak 7 kali berlawanan arah jarum jam sambil berdoa dan berzikir.</span></li>
+        <li><span><strong>Sa'i</strong> – Berjalan bolak-balik antara Bukit Shafa dan Marwah sebanyak 7 kali, menghidupkan kembali perjuangan Siti Hajar.</span></li>
+        <li><span><strong>Tahallul</strong> – Memotong rambut sebagai tanda selesainya ibadah umroh, lambang ketaatan dan menanggalkan ego.</span></li>
+        <li><span><strong>Tertib</strong> – Seluruh rangkaian harus ditunaikan berurutan sesuai tuntunan sunnah.</span></li>
+      </ul>
+
+      <img src="https://i.ibb.co.com/DHZXk0wh/Panduan-Persiapan-dan-Alur-Umrah.png"
+           alt="Panduan Persiapan dan Alur Umroh" class="content-image" />
+
+      <div class="content-embed">
+        <iframe
+          src="https://www.canva.com/design/DAHJ9if9Mc8/BWs9rZduBBT6WWXb2ylNbw/watch?embed"
+          allowfullscreen allow="fullscreen"
+          title="Video Alur Ibadah Umroh">
+        </iframe>
+      </div>
+
+      <img src="https://i.ibb.co.com/cSByW2J7/Whats-App-Image-2026-05-18-at-10-49-58.jpg"
+           alt="Ilustrasi perjalanan ibadah umroh" class="content-image" />
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-2-1', document.querySelector('[onclick*=sub-2-1]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-2-3', document.querySelector('[onclick*=sub-2-3]'))">Selanjutnya: Quiz →</button>
+      </div>
+    </div>
+
+    <!-- 2.3 Quiz -->
+    <div class="subbab-content content-body" id="sub-2-3" style="display:none;">
+      <span class="subbab-badge">Bab 2 · Quiz</span>
+      <h2 class="subbab-title">🧩 Uji Pemahamanmu – Bab 2</h2>
+
+      <div class="content-quiz-box">
+        <div class="quiz-icon">🗺️</div>
+        <div>
+          <h4>Quiz Alur Rangkaian Ibadah</h4>
+          <p>Uji pemahamanmu tentang urutan dan alur pelaksanaan ibadah haji dan umroh.</p>
+          <a href="https://forms.gle/4zRzbkBkVrNCM9168" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+            Mulai Quiz →
+          </a>
+        </div>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-2-2', document.querySelector('[onclick*=sub-2-2]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-2-4', document.querySelector('[onclick*=sub-2-4]'))">Selanjutnya: Game →</button>
+      </div>
+    </div>
+
+    <!-- 2.4 Game Haji Flow -->
+    <div class="subbab-content content-body" id="sub-2-4" style="display:none;">
+      <span class="subbab-badge">Bab 2 · Game</span>
+      <h2 class="subbab-title">🎮 Game: Haji Flow – Susun Alur Mabrur</h2>
+      <p>Susun kartu-kartu berisi kegiatan ibadah haji ke urutan yang benar dengan cara drag & drop!</p>
+
+      <div class="content-game">
+        <iframe
+          src="game-hajiflow.html"
+          title="Game Haji Flow"
+          scrolling="no">
+        </iframe>
+      </div>
+
+      <div class="highlight-box">
+        <p>💡 <strong>Petunjuk:</strong> Jika game tidak muat, pastikan file <code>game-hajiflow.html</code> ada di folder yang sama.</p>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-2-3', document.querySelector('[onclick*=sub-2-3]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-1', document.querySelector('[onclick*=sub-3-1]')); toggleChapter('bab3');">Lanjut ke Bab 3 →</button>
+      </div>
+    </div>
+
+
+    <!-- ===== BAB 3 ===== -->
+
+    <!-- 3.1 Keutamaan Makkah Madinah -->
+    <div class="subbab-content content-body" id="sub-3-1" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Subbab 3.1</span>
+      <h2 class="subbab-title">Keutamaan Makkah & Madinah</h2>
+
+      <img src="https://i.ibb.co.com/7x8Y3NRZ/Screenshot-2026-05-18-092245.png"
+           alt="Infografis Keutamaan Makkah dan Madinah" class="content-image" />
+
+      <div class="content-embed">
+        <iframe
+          src="https://www.canva.com/design/DAHIf-sXLVc/xY1zw2fpSDof6yYyU6dX6Q/view?embed"
+          allowfullscreen allow="fullscreen"
+          title="Keutamaan Makkah dan Madinah">
+        </iframe>
+      </div>
+
+      <div class="content-nav">
+        <span></span>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-2', document.querySelector('[onclick*=sub-3-2]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 3.2 Adab Masjid Nabawi -->
+    <div class="subbab-content content-body" id="sub-3-2" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Subbab 3.2</span>
+      <h2 class="subbab-title">Adab di Masjid Nabawi</h2>
+
+      <ul class="step-list">
+        <li><span><strong>Meluruskan niat</strong> – Datang dengan niat ibadah kepada Allah, shalat berjamaah, dan menuntut ilmu.</span></li>
+        <li><span><strong>Masuk dengan adab yang benar</strong> – Masuk kaki kanan terlebih dahulu sambil membaca doa masuk masjid, tidak berdesakan.</span></li>
+        <li><span><strong>Menjaga ketenangan</strong> – Tidak berbicara keras, tidak bermain HP berlebihan, tidak tertawa berisik.</span></li>
+        <li><span><strong>Shalat Tahiyatul Masjid</strong> – Disunnahkan shalat 2 rakaat sebelum duduk. Jika memungkinkan, shalat di Raudhah.</span></li>
+        <li><span><strong>Adab di Raudhah</strong> – Tidak berebut secara kasar, tidak mendorong jamaah lain, perbanyak doa dan shalat dengan khusyuk.</span></li>
+        <li><span><strong>Ziarah ke makam Nabi ﷺ</strong> – Mengucapkan salam dengan sopan, tidak berdoa kepada Nabi (doa hanya kepada Allah). Hindari syirik dan bid'ah.</span></li>
+        <li><span><strong>Menjaga kebersihan</strong> – Tidak membuang sampah sembarangan, menjaga wudhu, berpakaian rapi dan sopan.</span></li>
+        <li><span><strong>Menghormati jamaah lain</strong> – Tidak menyerobot tempat, saling membantu, bersikap sabar dalam keramaian.</span></li>
+        <li><span><strong>Memperbanyak ibadah</strong> – Dzikir, membaca Al-Qur'an, shalat sunnah, dan berdoa.</span></li>
+      </ul>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-3-1', document.querySelector('[onclick*=sub-3-1]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-3', document.querySelector('[onclick*=sub-3-3]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 3.3 Adab Masjidil Haram -->
+    <div class="subbab-content content-body" id="sub-3-3" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Subbab 3.3</span>
+      <h2 class="subbab-title">Adab di Masjidil Haram</h2>
+
+      <ul class="step-list">
+        <li><span><strong>Meluruskan Niat</strong> – Datang dengan niat ibadah karena Allah SWT, bukan untuk pamer atau hal duniawi.</span></li>
+        <li><span><strong>Menjaga Kesucian dan Kebersihan</strong> – Berwudhu sebelum masuk, memakai pakaian bersih, tidak membuang sampah sembarangan.</span></li>
+        <li><span><strong>Masuk dengan Tenang dan Membaca Doa</strong> – Dahulukan kaki kanan, baca <em>"Allahummaf tahlii abwaaba rahmatik"</em> (Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu).</span></li>
+        <li><span><strong>Menjaga Suara dan Sikap</strong> – Tidak berbicara keras, tidak bercanda berlebihan, tidak mengganggu jamaah lain.</span></li>
+        <li><span><strong>Memperbanyak Ibadah</strong> – Shalat sunnah, membaca Al-Qur'an, dzikir, doa, dan tawaf bagi yang mampu.</span></li>
+        <li><span><strong>Tidak Berebut dan Saling Mendorong</strong> – Saat tawaf atau hendak mencium Hajar Aswad, utamakan keselamatan, sabar, dan tertib.</span></li>
+        <li><span><strong>Mematuhi Aturan Petugas</strong> – Ikuti arahan petugas keamanan agar ibadah berjalan tertib dan aman.</span></li>
+        <li><span><strong>Keluar dengan Doa</strong> – Dahulukan kaki kiri, baca <em>"Allahumma inni as'aluka min fadhlik"</em> (Ya Allah, sesungguhnya aku memohon karunia-Mu).</span></li>
+      </ul>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-3-2', document.querySelector('[onclick*=sub-3-2]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-4', document.querySelector('[onclick*=sub-3-4]'))">Selanjutnya: Video →</button>
+      </div>
+    </div>
+
+    <!-- 3.4 Video Situs Sejarah -->
+    <div class="subbab-content content-body" id="sub-3-4" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Subbab 3.4</span>
+      <h2 class="subbab-title">🎥 Situs Sejarah Kota Suci</h2>
+      <p>Tonton video berikut untuk mengenal situs-situs bersejarah di Makkah dan Madinah.</p>
+
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube.com/embed/nj519pIK_-U"
+          title="Situs Sejarah Makkah dan Madinah"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-3-3', document.querySelector('[onclick*=sub-3-3]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-5', document.querySelector('[onclick*=sub-3-5]'))">Selanjutnya: Quiz →</button>
+      </div>
+    </div>
+
+    <!-- 3.5 Quiz Bab 3 -->
+    <div class="subbab-content content-body" id="sub-3-5" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Quiz</span>
+      <h2 class="subbab-title">🧩 Uji Pemahamanmu – Bab 3</h2>
+
+      <div class="content-quiz-box">
+        <div class="quiz-icon">🕌</div>
+        <div>
+          <h4>Quiz Ziarah & Kota Suci</h4>
+          <p>Uji pemahamanmu tentang keutamaan kota suci dan adab beribadah di Makkah dan Madinah.</p>
+          <a href="https://forms.gle/NveDgAS1js8X9pSw9" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+            Mulai Quiz →
+          </a>
+        </div>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-3-4', document.querySelector('[onclick*=sub-3-4]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-3-6', document.querySelector('[onclick*=sub-3-6]'))">Selanjutnya: Game →</button>
+      </div>
+    </div>
+
+    <!-- 3.6 Game Tur Bus -->
+    <div class="subbab-content content-body" id="sub-3-6" style="display:none;">
+      <span class="subbab-badge">Bab 3 · Game</span>
+      <h2 class="subbab-title">🎮 Game: Tur Bus Bersejarah</h2>
+      <p>Kendarai bus jamaah haji melewati bukit pasir! Kumpulkan Air Zamzam dan jawab kuis di setiap tempat bersejarah.</p>
+
+      <div class="content-game">
+        <iframe
+          src="game-turbus.html"
+          title="Game Tur Bus Haji"
+          scrolling="no">
+        </iframe>
+      </div>
+
+      <div class="highlight-box">
+        <p>💡 <strong>Petunjuk:</strong> Tahan tombol <strong>GAS</strong> untuk maju. Gunakan <strong>REM</strong> jika terlalu cepat!</p>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-3-5', document.querySelector('[onclick*=sub-3-5]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-1', document.querySelector('[onclick*=sub-4-1]')); toggleChapter('bab4');">Lanjut ke Bab 4 →</button>
+      </div>
+    </div>
+
+
+    <!-- ===== BAB 4: DOA-DOA ===== -->
+
+    <!-- Helper template untuk setiap doa -->
+    <!-- 4.1 Doa Niat Ihram -->
+    <div class="subbab-content content-body" id="sub-4-1" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.1</span>
+      <h2 class="subbab-title">Doa Niat Ihram</h2>
+      <img src="https://i.ibb.co.com/mrcNw3JC/Screenshot-2026-05-18-075541.png" alt="Doa Niat Ihram" class="doa-image" />
+      <div class="content-nav">
+        <span></span>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-2', document.querySelector('[onclick*=sub-4-2]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.2 Talbiyah -->
+    <div class="subbab-content content-body" id="sub-4-2" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.2</span>
+      <h2 class="subbab-title">Doa Talbiyah</h2>
+      <img src="https://i.ibb.co.com/wrN9CHsg/Screenshot-2026-05-18-080533.png" alt="Doa Talbiyah" class="doa-image" />
+      <div class="highlight-box"><p>📌 Talbiyah dibaca terus menerus sejak ihram hingga lontar jumrah pertama.</p></div>
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-1', document.querySelector('[onclick*=sub-4-1]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-3', document.querySelector('[onclick*=sub-4-3]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.3 Masuk Masjid -->
+    <div class="subbab-content content-body" id="sub-4-3" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.3</span>
+      <h2 class="subbab-title">Doa Masuk Masjid</h2>
+      <img src="https://i.ibb.co.com/KxgcDJst/Screenshot-2026-05-18-080814.png" alt="Doa Masuk Masjid" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-2', document.querySelector('[onclick*=sub-4-2]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-4', document.querySelector('[onclick*=sub-4-4]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.4 Melihat Ka'bah -->
+    <div class="subbab-content content-body" id="sub-4-4" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.4</span>
+      <h2 class="subbab-title">Doa Melihat Ka'bah</h2>
+      <img src="https://i.ibb.co.com/T6KcnMj/Screenshot-2026-05-18-081156.png" alt="Doa Melihat Ka'bah" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-3', document.querySelector('[onclick*=sub-4-3]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-5', document.querySelector('[onclick*=sub-4-5]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.5 Tawaf -->
+    <div class="subbab-content content-body" id="sub-4-5" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.5</span>
+      <h2 class="subbab-title">Doa Tawaf</h2>
+      <img src="https://i.ibb.co.com/cSd27pX4/Screenshot-2026-05-18-081412.png" alt="Doa Tawaf" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-4', document.querySelector('[onclick*=sub-4-4]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-6', document.querySelector('[onclick*=sub-4-6]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.6 Sa'i -->
+    <div class="subbab-content content-body" id="sub-4-6" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.6</span>
+      <h2 class="subbab-title">Doa Sa'i</h2>
+      <img src="https://i.ibb.co.com/VYWCBbdG/Screenshot-2026-05-18-081747.png" alt="Doa Sa'i" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-5', document.querySelector('[onclick*=sub-4-5]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-7', document.querySelector('[onclick*=sub-4-7]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.7 Wukuf -->
+    <div class="subbab-content content-body" id="sub-4-7" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.7</span>
+      <h2 class="subbab-title">Doa Wukuf di Arafah</h2>
+      <img src="https://i.ibb.co.com/NdQnnL0x/Screenshot-2026-05-18-081935.png" alt="Doa Wukuf di Arafah" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-6', document.querySelector('[onclick*=sub-4-6]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-8', document.querySelector('[onclick*=sub-4-8]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.8 Muzdalifah -->
+    <div class="subbab-content content-body" id="sub-4-8" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.8</span>
+      <h2 class="subbab-title">Doa di Muzdalifah</h2>
+      <img src="https://i.ibb.co.com/yF3DfRrQ/Screenshot-2026-05-18-082157.png" alt="Doa di Muzdalifah" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-7', document.querySelector('[onclick*=sub-4-7]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-9', document.querySelector('[onclick*=sub-4-9]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.9 Lempar Jumrah -->
+    <div class="subbab-content content-body" id="sub-4-9" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.9</span>
+      <h2 class="subbab-title">Doa Lempar Jumrah</h2>
+      <img src="https://i.ibb.co.com/FqCXWxRL/Screenshot-2026-05-18-082325.png" alt="Doa Lempar Jumrah" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-8', document.querySelector('[onclick*=sub-4-8]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-10', document.querySelector('[onclick*=sub-4-10]'))">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4.10 Tahallul -->
+    <div class="subbab-content content-body" id="sub-4-10" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Subbab 4.10</span>
+      <h2 class="subbab-title">Doa Tahallul</h2>
+      <img src="https://i.ibb.co.com/N20bqx33/Screenshot-2026-05-18-082628.png" alt="Doa Tahallul" class="doa-image" />
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-9', document.querySelector('[onclick*=sub-4-9]'))">← Sebelumnya</button>
+        <button class="content-nav-btn next-btn" onclick="showSubbab('sub-4-11', document.querySelector('[onclick*=sub-4-11]'))">Selanjutnya: Kuis →</button>
+      </div>
+    </div>
+
+    <!-- 4.11 Kuis Doa -->
+    <div class="subbab-content content-body" id="sub-4-11" style="display:none;">
+      <span class="subbab-badge">Bab 4 · Kuis Final</span>
+      <h2 class="subbab-title">🧩 Kuis Doa-Doa Manasik</h2>
+
+      <img src="https://i.ibb.co.com/jk3SksTX/Screenshot-2026-05-18-092308.png"
+           alt="Ringkasan doa-doa manasik haji dan umroh" class="content-image" />
+
+      <div class="content-quiz-box">
+        <div class="quiz-icon">🤲</div>
+        <div>
+          <h4>Kuis Doa-Doa Manasik</h4>
+          <p>Uji hafalan dan pemahamanmu tentang doa-doa penting selama ibadah haji dan umroh.</p>
+          <a href="https://forms.gle/59TV4ypKtNaP2FmJA" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+            Mulai Kuis Final →
+          </a>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p>🎉 <strong>Selamat!</strong> Kamu telah menyelesaikan seluruh materi EduIslam. Semoga ilmu yang dipelajari bermanfaat dan menjadi bekal untuk beribadah dengan lebih baik. <strong>Aamiin.</strong></p>
+      </div>
+
+      <div class="content-nav">
+        <button class="content-nav-btn" onclick="showSubbab('sub-4-10', document.querySelector('[onclick*=sub-4-10]'))">← Sebelumnya</button>
+        <a href="index.html" class="content-nav-btn next-btn">🏠 Kembali ke Beranda</a>
+      </div>
+    </div>
+
+  </main><!-- akhir lms-content -->
+
+</div><!-- akhir lms-layout -->
+
+<!-- Script -->
+<script src="script.js"></script>
+<script>
+  // Saat halaman belajar dimuat:
+  // 1. Buka bab 1 secara default di sidebar
+  document.addEventListener('DOMContentLoaded', function () {
+    // Tampilkan mobile toggle jika layar kecil
+    if (window.innerWidth <= 900) {
+      document.querySelectorAll('.sidebar-toggle').forEach(function (el) {
+        el.style.display = 'flex';
+      });
+    }
+
+    // Penanganan gambar gagal dimuat khusus di halaman belajar
+    document.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('error', function () {
+        this.style.display = 'none';
+        var msg = document.createElement('div');
+        msg.style.cssText = 'background:#f3f4f6;border:1px dashed #d1d5db;border-radius:8px;padding:20px;text-align:center;color:#9ca3af;font-family:Segoe UI,sans-serif;font-size:0.85rem;margin:12px 0;';
+        msg.innerHTML = '🖼️<br>Gambar belum tersedia';
+        this.parentNode.insertBefore(msg, this.nextSibling);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
